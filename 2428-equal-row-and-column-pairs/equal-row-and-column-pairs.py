@@ -16,7 +16,7 @@ class Solution:
                     columns[i].append(row[i])
         total=0
         for col in columns.values():
-            cols=tuple(col)
+            cols = tuple(col)
             if cols in row_count :
                 total +=row_count[cols]
         return total
