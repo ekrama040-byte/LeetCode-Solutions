@@ -2,14 +2,15 @@ class Solution:
     def findAnagrams(self, s: str, p: str) -> list[int]:
         if len(s)<len(p):
             return []
-        q={}
-        t={}
+        k=len(p)
+        q=Counter(p)
+        t=Counter(s[:k])
         count=0
         counts=[]
-        k=len(p)
-        for i in range(k) :
-            q[p[i]]=q.get(p[i],0) + 1
-            t[s[i]]=t.get(s[i],0) + 1
+        
+        # for i in range(k) :
+        #     q[p[i]]=q.get(p[i],0) + 1
+        #     t[s[i]]=t.get(s[i],0) + 1
         if t==q:
             counts.append(0)
         for right in range(k,len(s)):
