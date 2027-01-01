@@ -1,0 +1,34 @@
+class Solution:
+    def maxVowels(self, s: str, k: int) -> int:
+        vowels=("a","e","i","o","u")
+        t=Counter(s[:k])
+        max_vowels=0
+        ans=0
+        for keys,values in t.items():
+            if keys in vowels:
+                max_vowels+=values
+
+        for right in range(k,len(s)):
+            t[s[right]]+=1
+            old=s[right-k]
+            t[old]-=1
+            if t[old]==0:
+                del t[old]
+            current_value=0
+            for keys,values in t.items():
+                if keys in vowels:
+                    current_value+=values 
+            max_vowels=max(current_value,max_vowels)
+        return max_vowels
+            
+
+        # first=s[:k]
+        # max_vowel=0
+        # left=0
+        # for right in range(k,len(s)):
+        #     first.append[s[right]]
+        #     first.pop[right-k]
+        #     for j in first:
+        #         if j in vowels:
+        #             max_vowel+=1
+        #     max_vowel=max(max_vowel,)
