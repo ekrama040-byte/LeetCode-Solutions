@@ -4,9 +4,10 @@ class Solution:
         t=s[:k]
         current_num=0
 
-        for i in range(len(t)):
-            if t[i] in vowels:
-                current_num+=1
+        # for i in range(len(t)):
+        #     if t[i] in vowels:
+        #         current_num+=1
+        current_num=sum(1 for i in range(len(t)) if t[i] in vowels)
         max_num=current_num
         for right in range(k,len(s)):
             if s[right] in vowels:
